@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plant Helper Chat</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f8ff;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 0;
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  h1 {
+    color: #2e8b57;
+    font-size: 36px;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  .description {
+    width: 80%;
+    max-width: 600px;
+    margin: 0 auto;
+    font-size: 18px;
+    line-height: 1.6;
+    text-align: center;
+    color: #333;
+  }
+
+  #uploadContainer {
+    width: 80%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 15px;
+    border: 2px solid #4caf50;
+    border-radius: 12px;
+    background-color: #e6ffe6;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+
+  #uploadContainer input[type="file"] {
+    margin: 10px 0;
+    font-size: 16px;
+  }
+
+  #botContainer {
+    width: 80%;
+    max-width: 600px;
+    margin: 20px auto;
+    border: 2px solid #4caf50;
+    border-radius: 12px;
+    background-color: #e6ffe6;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  #botHeader {
+    background-color: #4caf50;
+    color: white;
+    padding: 12px;
+    font-size: 18px;
+    text-align: center;
+  }
+
+  #botMessages {
+    flex: 1;
+    padding: 10px;
+    height: 250px;
+    overflow-y: auto;
+    background-color: #f9fff9;
+  }
+
+  #botInputContainer {
+    display: flex;
+    border-top: 1px solid #ccc;
+  }
+
+  #botInput {
+    flex: 1;
+    padding: 10px;
+    font-size: 16px;
+    border: none;
+    outline: none;
+  }
+
+  #sendBtn {
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-size: 16px;
+  }
+
+  #sendBtn:hover {
+    background-color: #45a049;
+  }
+</style>
+</head>
+<body>
+
+<h1>Take care of your plants easily!</h1>
+
+<div class="description">
+  <p>Upload a picture of your plant and we’ll guide you on how to care for it.</p>
+  <p>Not sure about your plant? Let us help!</p>
+  <p>Discover tips to keep your plant healthy and happy.</p>
+</div>
+
+<!-- Plant Upload Section -->
+<div id="uploadContainer">
+  <p>📸 Upload your plant image:</p>
+  <input type="file" id="plantImage" accept="image/*">
+  <button onclick="sendPlantImage()">Send Image</button>
+</div>
+
+<div id="botContainer">
+  <div id="botHeader">🌿 Plant Bot</div>
+  <div id="botMessages">
+    <p style="text-align:center; color:#555;">Your chat with the bot will appear here.</p>
+  </div>
+  <div id="botInputContainer">
+    <input type="text" id="botInput" placeholder="Type your message..." onkeydown="if(event.key==='Enter') sendMessage()">
+    <button id="sendBtn" onclick="sendMessage()">Send</button>
+  </div>
+</div>
+
+<script>
+function sendMessage() {
+  var input = document.getElementById("botInput");
+  var msg = input.value.trim();
+  if(msg === "") return;
+
+  var chat = document.getElementById("botMessages");
+
+  // User message
+  var userMsg = document.createElement("div");
+  userMsg.style.textAlign = "right";
+  userMsg.style.margin = "8px 0";
+  userMsg.innerHTML = "<b>You:</b> " + msg;
+  chat.appendChild(userMsg);
+
+  // Bot response (placeholder)
+  setTimeout(() => {
+    var botMsg = document.createElement("div");
+    botMsg.style.textAlign = "left";
+    botMsg.style.margin = "8px 0";
+    botMsg.innerHTML = "<b>Bot:</b> Hello! I will help you take care of your plant 🌱";
+    chat.appendChild(botMsg);
+    chat.scrollTop = chat.scrollHeight;
+  }, 600);
+
+  input.value = "";
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function sendPlantImage() {
+  var input = document.getElementById("plantImage");
+  if(input.files.length === 0){
+    alert("Please select an image first!");
+    return;
+  }
+
+  var chat = document.getElementById("botMessages");
+
+  // Show image in chat as placeholder
+  var imgDiv = document.createElement("div");
+  imgDiv.style.textAlign = "right";
+  imgDiv.style.margin = "8px 0";
+  var img = document.createElement("img");
+  img.src = URL.createObjectURL(input.files[0]);
+  img.style.maxWidth = "150px";
+  img.style.borderRadius = "8px";
+  imgDiv.appendChild(img);
+  chat.appendChild(imgDiv);
+
+  // Bot response placeholder
+  setTimeout(() => {
+    var botMsg = document.createElement("div");
+    botMsg.style.textAlign = "left";
+    botMsg.style.margin = "8px 0";
+    botMsg.innerHTML = "<b>Bot:</b> Thanks! I received your plant image 🌿";
+    chat.appendChild(botMsg);
+    chat.scrollTop = chat.scrollHeight;
+  }, 600);
+
+  // Clear input
+  input.value = "";
+  chat.scrollTop = chat.scrollHeight;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>project</title>
+   <style>
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background-color: #f0f8ff;
+}
+
+h1 {
+    color: #2e8b57;
+    font-size: 36px;
+    margin-top: 20px;
+}
+
+button {
+    background-color: #4caf50;
+    color: white;
+    padding: 10px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+#features {
+    margin: 20px auto;
+    padding: 15px;
+    border: 2px solid #4caf50;
+    display: none;
+    background-color: #e6ffe6;
+    border-radius: 10px;
+    width: 50%;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+</style> 
+</head>
+<body>
+  <h1>welcome</h1>  
+  <h2>to the plant app</h2>
+<div>
+  <p>this applicition is about plants </p>
+<p>and how to take care of them</p>
+<p>it has very beautiful and wonderful features</p>
+<p>click here to know our features</p>
+<button onclick="showFeatures()">click here for more information</button>
+</div>
+<div id="features" style="display: none; ">
+  <h3>1-You can take a picture of your plant and we will tell you its type</h3>
+  <h3>2-Sends you a daily reminder to take care of your plant.</h3>
+  <h3>3-Tells you the season of the plants you want.</h3>
+  <h3>4-Other features you can learn about by using the application</h3>  
+</div>
+<script>
+function showFeatures() {
+    var featuresDiv = document.getElementById('features');
+    if(featuresDiv.style.display === 'none') {
+    featuresDiv.style.display = 'block';
+     } else {
+      featuresDiv.style.display = 'none';
+     }
+}
+</script>
+<button id="menuButton" onclick="toggleMenu()">=</button>
+<!-- زر "=" في أعلى اليسار -->
+<button id="menuButton" onclick="toggleMenu()">=</button>
+
+<!-- صندوق الخانات المنسدلة -->
+<div id="menuBox">
+  <div class="menuItem" onclick="selectItem('chat')">Chatbot</div>
+  <div class="menuItem" onclick="selectItem('الخانة 2')">الخانة 2</div>
+  <div class="menuItem" onclick="selectItem('الخانة 3')">الخانة 3</div>
+  <div class="menuItem" onclick="selectItem('الخانة 4')">الخانة 4</div>
+</div>
+
+<style>
+#menuButton {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  padding: 5px 10px;
+  font-size: 18px;
+  cursor: pointer;
+  border: none;
+  background-color: #4CAF50;
+  color: white;
+  border-radius: 4px;
+  z-index: 1000;
+}
+
+#menuBox {
+  display: none;
+  position: fixed;
+  top: 50px;
+  left: 10px;
+  background-color: #f0f0f0;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  padding: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  z-index: 1000;
+}
+
+.menuItem {
+  display: block;
+  padding: 8px 12px;
+  margin: 5px 0;
+  background-color: white;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.menuItem:hover {
+  background-color: #e0e0e0;
+}
+</style>
+
+<script>
+function toggleMenu() {
+  var menu = document.getElementById("menuBox");
+  menu.style.display = (menu.style.display === "block") ? "none" : "block";
+}
+function selectItem(itemName) {
+  document.getElementById("menuBox").style.display = "none";
+
+  if(itemName === "chat") window.location.href = "chat/chat.html";
+  if(itemName === "الخانة 2") window.location.href = "page2.html";
+  if(itemName === "الخانة 3") window.location.href = "page3.html";
+  if(itemName === "الخانة 4") window.location.href = "page4.html";
+}
+
+</script>
+
+</body>
+</html>
